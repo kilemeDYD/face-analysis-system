@@ -1,22 +1,29 @@
-# Python
+# ===== Python =====
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
-*.pyd
 
-# Virtual environment
+# ===== Virtual Env =====
+.venv/
 venv/
-.env/
+env/
 
-# IDE
-.vscode/
+# ===== IDE =====
 .idea/
+.vscode/
 
-# OS
+# ===== OS =====
 .DS_Store
 Thumbs.db
 
-# Model / data (大文件)
-*.pth
+# ===== Logs =====
+*.log
+
+# ===== Model / Weights =====
 *.h5
+*.pth
 *.onnx
+
+# ===== Database =====
+*.db
+*.sqlite3
