@@ -1,0 +1,197 @@
+/* base.css — 全局重置 & 基础样式 */
+
+:root {
+  /* 颜色 */
+  --color-primary: #26c6da;
+  --color-primary-dark: #00acc1;
+  --color-secondary: #409eff;
+  --color-warning: #fbc02d;
+  --color-danger: #e53935;
+  --color-success: #67c23a;
+  --color-text: #333;
+  --color-text-light: #666;
+  --color-bg: #f5f7fa;
+  --color-panel-bg: rgba(255, 255, 255, 0.15);
+
+  /* 字体 */
+  --font-family: "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 16px;
+  --line-height-base: 1.5;
+
+  /* 边框&阴影 */
+  --border-radius: 8px;
+  --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+  /* 过渡 */
+  --transition-fast: 0.2s ease-in-out;
+}
+
+/* 重置 box-model & margin/padding */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 根元素 & 全局字体 */
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 链接 */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* 图片 */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* 表单元素统一 */
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* 隐藏滚动条占位 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 通用按钮 */
+.btn {
+  display: inline-block;
+  padding: 0.6em 1.2em;
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+.btn:hover {
+  background-color: var(--color-primary-dark);
+}
+.btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* 全宽按钮 */
+.full-btn {
+  width: 100%;
+}
+
+/* 玻璃质感面板 */
+.glass-panel {
+  background: var(--color-panel-bg);
+  backdrop-filter: blur(8px);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+/* 通用容器 */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Flex 布局工具 */
+.flex {
+  display: flex;
+}
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 清除浮动 */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 隐藏元素 */
+.hidden {
+  display: none !important;
+}
+
+/* 主内容区（配合侧边栏宽度） */
+.main {
+  margin-left: 200px;
+  transition: margin-left var(--transition-fast);
+}
+.main.full-width {
+  margin-left: 0;
+}
+
+/* 标题 */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text);
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+/* 段落 */
+p {
+  margin-bottom: 1em;
+  color: var(--color-text-light);
+}
+
+/* 表格样式优化 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 0.75em;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Utility: 隐藏滚动时保持空间 */
+.scroll-hidden {
+  overflow: hidden;
+}
+
+/* Utility: 平滑滚动 */
+.smooth-scroll {
+  scroll-behavior: smooth;
+}

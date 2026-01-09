@@ -1,0 +1,25 @@
+# Flask Web 框架
+Flask>=2.0.0
+
+# 跨域
+Flask-Cors>=3.0.0
+
+# JWT 认证
+Flask-JWT-Extended>=4.0.0
+
+# 数据库 ORM
+Flask-SQLAlchemy>=3.0.0
+PyMySQL>=1.0.0
+
+# 深度学习
+tensorflow>=2.10.0
+keras>=2.10.0
+
+# 计算机视觉
+opencv-python>=4.5.0
+
+# 数值计算
+numpy>=1.21.0
+
+# 可选：如果你使用 .env 文件管理配置
+python-dotenv>=0.21.0
